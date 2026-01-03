@@ -1,0 +1,18 @@
+# Database configurations
+config.php
+
+# PHP related
+composer.lock
+vendor/
+
+# OS related
+.DS_Store
+Thumbs.db
+
+# IDE related
+.vscode/
+.idea/
+
+# Local session/temp files
+*.log
+tmp/

@@ -1,0 +1,55 @@
+<?php
+/**
+ * EXAMPLE Configuration for Hospitality Operations Control System
+ * Copy this file to config.php and update with your own settings.
+ */
+
+// Error Reporting
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+// Database Config
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'opcontrol');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+
+// Session Config
+session_start([
+    'cookie_httponly' => true,
+    'cookie_secure' => false, // Set to true if using HTTPS
+    'use_strict_mode' => true,
+]);
+
+// App Config
+define('APP_NAME', 'OpControl SaaS');
+define('BASE_URL', 'http://localhost/opcontrol');
+
+// Roles
+define('ROLE_OWNER', 'owner');
+define('ROLE_MANAGER', 'manager');
+define('ROLE_STAFF', 'staff');
+
+/**
+ * Global function for JSON response
+ */
+function sendResponse($data, $status = 200) {
+    http_response_code($status);
+    header('Content-Type: application/json');
+    echo json_encode($data);
+    exit;
+}
+
+/**
+ * Check Authentication
+ */
+function checkAuth($requiredRole = null) {
+    if (!isset($_SESSION['user_id'])) {
+        sendResponse(['error' => 'Unauthorized'], 401);
+    }
+    
+    if ($requiredRole && $_SESSION['role'] !== $requiredRole && $_SESSION['role'] !== ROLE_OWNER) {
+        sendResponse(['error' => 'Forbidden'], 403);
+    }
+}
+?>
